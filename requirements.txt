@@ -2,7 +2,6 @@
 torch
 torchvision
 streamlit>=1.50
-streamlit-image-coordinates
 ultralytics
 opencv-python-headless
 pandas
