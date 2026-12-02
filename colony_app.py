@@ -10,7 +10,7 @@ from common import BASE_DIR, get_boxes, get_model, read_image, setup_page
 COLONY_MODEL_PATH = BASE_DIR / "best_colony.pt"
 AI_COLOR = (0, 200, 0)  # RGB, boxes found by the model
 LOGO_SCALE = 0.6  # size of the logos compared with the default (smaller number = smaller logos)
-IMAGE_WIDTH_RATIO = 0.5  # share of the page width used by the plate image (smaller number = smaller image)
+IMAGE_WIDTH_RATIO = 0.35  # share of the page width used by the plate image (smaller number = smaller image)
 
 setup_page("i3L Colony Counting", "i3L AI-based Colony Counting", logo_scale=LOGO_SCALE)
 
