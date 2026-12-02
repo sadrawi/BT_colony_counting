@@ -19,13 +19,13 @@ HEADER_IMAGE_HEIGHT_PX = 200  # display height of the two images (smaller number
 HEADER_ROW_GAP_PX = 64  # horizontal space between the two images
 
 
-def setup_page(page_title, heading):
+def setup_page(page_title, heading, logo_scale=1.0):
     st.set_page_config(
         page_title=page_title,
         layout="wide",
         initial_sidebar_state="auto",
     )
-    render_header(heading)
+    render_header(heading, logo_scale)
 
 
 def trim_border(img, tolerance=10):
@@ -60,21 +60,23 @@ def img_tag(path, height_px):
     )
 
 
-def render_header(heading):
+def render_header(heading, logo_scale=1.0):
     logo_html = ""
     if LOGO_PATH.exists():
-        logo_html = img_tag(LOGO_PATH, LOGO_HEIGHT_PX)
+        logo_html = img_tag(LOGO_PATH, round(LOGO_HEIGHT_PX * logo_scale))
 
     row_html = ""
     for path in HEADER_IMAGE_PATHS:
         if path.exists():
-            row_html += img_tag(path, HEADER_IMAGE_HEIGHT_PX)
+            row_html += img_tag(path, round(HEADER_IMAGE_HEIGHT_PX * logo_scale))
+
+    row_gap_px = round(HEADER_ROW_GAP_PX * logo_scale)
 
     st.markdown(
         f"""
         <div style='display:flex; flex-direction:column; align-items:center; gap:{HEADER_GAP_PX}px;'>
             <div style='display:flex; justify-content:center;'>{logo_html}</div>
-            <div style='display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:{HEADER_ROW_GAP_PX}px;'>
+            <div style='display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:{row_gap_px}px;'>
                 {row_html}
             </div>
         </div>
