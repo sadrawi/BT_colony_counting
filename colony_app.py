@@ -87,7 +87,7 @@ def show_results(state, dilution_exp, volume_ml):
     boxes = state["boxes"]
     n_total = len(boxes)
 
-    st.metric("Total colonies", n_total)
+    # st.metric("Total colonies", n_total)
     show_plate_image(draw_boxes(state["image"], boxes))
 
     if n_total == 0:
